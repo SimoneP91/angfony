@@ -15,13 +15,13 @@ avere le parole giuste in testa.
 
 | Parte | Tecnologia |
 | --- | --- |
-| Backend | PHP (la versione richiesta dalla Symfony scelta), **Symfony 7.4 LTS**, Doctrine ORM 3 |
+| Backend | PHP (la versione richiesta dalla Symfony scelta), **Symfony 8.x** (ultima stabile), Doctrine ORM 3 |
 | Database | MySQL |
 | API | REST in JSON, autenticazione con JWT |
 | Frontend | Angular (ultima stabile), piccolo: poche pagine che usano le API |
 | Test | PHPUnit |
 | Ambiente | Docker Compose **sul server di casa**, usato dal PC con VS Code Remote - SSH |
-| DevOps | per ora solo git, branch e pull request fatte a mano |
+| Git e DevOps | fuori dal focus: git serve solo a salvare il lavoro su GitHub, un branch solo (`main`) |
 
 Le versioni esatte di Symfony e Angular si verificano online al momento dell'installazione, senza
 fidarsi della memoria del modello. Il motivo della scelta è in [Decisioni prese](#decisioni-prese).
@@ -213,9 +213,9 @@ Una riga per decisione, con il motivo. Quando una decisione aperta si chiude, si
   presto il giro completo dal browser al database.
 - **Angular chiama l'API attraverso il proxy di sviluppo di Angular.** Motivo: Angular e Symfony
   girano su porte diverse, e senza proxy il browser blocca le chiamate (CORS).
-- **Versioni**: Symfony 7.4 LTS, Doctrine ORM 3, Angular ultima stabile. Motivo: il progetto
-  dell'azienda ha circa un anno, quindi è nato con versioni moderne (Symfony 7.3/7.4 o 8, Angular
-  20 o successivo). La 7.4 e la 8.0 sono quasi identiche: studiarne una copre l'altra.
+- **Versioni**: Doctrine ORM 3, Angular ultima stabile. Motivo: il progetto dell'azienda ha
+  circa un anno, quindi è nato con versioni moderne (Symfony 7.4 o 8, Angular 20 o successivo).
+  Symfony: vedi la decisione del 29/11 (8.x al posto della 7.4).
 - **Server web**: nginx + PHP-FPM. Motivo: la combinazione più diffusa nelle aziende PHP.
 - **Ambiente di sviluppo sul server di casa**, non Docker sul PC. Il codice sta in
   `~/progetti/angfony`, fuori da `/srv/apps` (che è per la produzione e finisce nei backup). Dal
@@ -240,7 +240,17 @@ Una riga per decisione, con il motivo. Quando una decisione aperta si chiude, si
   maiuscole.
 - **Niente glossario.** Motivo: l'utente preferisce mettere tutto il tempo su Symfony e Angular, e
   studiare i termini quando gli servono.
-- **Le PR si aprono dal sito di GitHub**: `gh` sul server non c'è e per ora non serve.
+- **Git e DevOps fuori dal focus.** Un branch solo, `main`, niente pull request; commit e push li
+  fa Claude quando l'utente dice "salva". Il branch `sviluppo` rimasto su GitHub si ignora.
+  Motivo: in azienda git e DevOps sono in gran parte automatizzati, e il tempo va tutto su
+  Symfony, Doctrine e Angular.
+- **Symfony 8.x** (ultima stabile) al posto della 7.4 LTS, deciso dall'utente. Motivo: è la
+  versione corrente; la 7.4 e la 8 hanno le stesse API (la 8 toglie solo le parti deprecate),
+  quindi studiare la 8 copre anche la 7.4. Richiede PHP 8.4.
+- **Ambiente Docker** (sessione 2): nginx stabile, PHP 8.4 FPM (Alpine), MySQL 8.4 LTS. Porta di
+  sviluppo **8080** su `127.0.0.1`. MySQL senza porte esposte. Container senza `restart` e con
+  `mem_limit`; PHP gira con l'utente 1000, così i file creati sono dell'utente. Password di MySQL
+  nel `.env` della radice, escluso da git (modello in `.env.example`).
 
 ## Decisioni aperte
 

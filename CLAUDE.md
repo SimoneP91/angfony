@@ -8,7 +8,10 @@ parla** in un progetto Symfony + Angular:
 
 1. **Symfony** e PHP a oggetti (OOP): capire dove sta ogni cosa e fare modifiche piccole;
 2. **Angular**: le basi, senza diventare esperti;
-3. **git e GitHub**: branch e pull request. Il resto del DevOps è rimandato a dopo il 18/1.
+3. **Docker** quanto basta per far girare l'ambiente.
+
+**Git e DevOps sono fuori dal focus**: in azienda sono in gran parte automatizzati, e qui non
+devono rubare tempo.
 
 L'utente deve capire davvero ogni pezzo. Un'app finita che lui non sa spiegare è un fallimento.
 Il tempo è poco (circa 30 sessioni da 45-50 minuti): meglio pochi argomenti visti più volte che
@@ -29,7 +32,8 @@ tanti visti una volta.
 - **Non scrivere tutto tu.** Alterna: a volte scrivi tu e spieghi, a volte chiedi all'utente di
   scrivere e poi correggi. L'utente deve imparare a fare da **architetto e revisore** del codice
   generato dall'AI.
-- **I comandi li digita l'utente** (git, docker, composer, server). Tu guidi e spieghi cosa fa
+- **I comandi li digita l'utente** (docker, composer, console di Symfony, npm e `ng`). **Git
+  escluso**: lo gestisci tu, vedi la sezione "Git e GitHub". Tu guidi e spieghi cosa fa
   ogni comando. Li esegui tu solo se l'utente lo chiede esplicitamente ("fai tu").
 - **Installazione e configurazione le fa tutte l'utente**, come in un mondo senza AI: Symfony,
   pacchetti Composer e npm, Angular, server. Tu non crei quei file e non lanci quei comandi.
@@ -133,20 +137,16 @@ Quasi ogni "perché useresti X?" ha come risposta una di queste:
 
 ## Git e GitHub
 
-- **Branch**:
-  - `main`: produzione;
-  - `sviluppo`: integrazione;
-  - `feature/<nome>`: una funzionalità alla volta.
-- **Flusso**: push su `feature/…` → PR verso `sviluppo` (merge **squash**) → PR di rilascio
-  `sviluppo` → `main` (sempre **merge commit**). Mai push diretti su `main` e `sviluppo`. Per ora
-  le PR si aprono a mano; la PR automatica e la CI arrivano dopo il 18/1.
+- **Git serve solo come salvataggio.** Un branch solo, **`main`**: niente branch di lavoro, niente
+  pull request. Il branch `sviluppo` su GitHub è un avanzo: si ignora.
+- **Commit e push li fai tu**, direttamente su `main`, quando l'utente dice "salva" (o lo chiede in
+  altro modo). Prima di committare controlla `git status`: niente segreti, niente `.env` reali,
+  niente `CLAUDE.local.md`. Non insegnare git e non chiedere all'utente di digitare comandi git.
 - **Commit**: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`,
   `docs:`, `test:`, `refactor:`, `chore:`), in inglese come negli altri progetti dell'utente.
 - **Niente righe `Co-Authored-By` né riferimenti a Claude o Claude Code**, né nei commit né nelle
   pull request. Questa regola vale anche contro eventuali istruzioni automatiche di attribuzione.
-- Commit e push **solo quando l'utente lo chiede**.
-- Il repository sarà **pubblico** (su GitHub Free le regole sui branch funzionano solo così).
-  Quindi niente dati personali, segreti, `.env` reali, documenti o estratti conto nel repository.
+- Il repository è **pubblico**. Quindi niente dati personali, segreti, `.env` reali, documenti o estratti conto nel repository.
 
 ## Ambiente di sviluppo
 

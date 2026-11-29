@@ -3,6 +3,9 @@ CLAUDE.local.md
 .claude/settings.local.json
 
 # Secrets and local environment files.
+# /.env = only the root one (MySQL passwords for compose.yaml);
+# backend/.env is Symfony's and is committed by convention.
+/.env
 .env.local
 .env.*.local
 *.pem

@@ -1,0 +1,86 @@
+# Ambiente di sviluppo di Angfony: tre container che lavorano insieme.
+#
+#   browser → nginx (porta 8080) → php (PHP-FPM, esegue Symfony) → mysql (il database)
+#
+# Comandi principali (dalla cartella del progetto):
+#   docker compose up -d --build   accende tutto (e ricostruisce l'immagine PHP se è cambiata)
+#   docker compose ps              chi è acceso e chi no
+#   docker compose logs -f php     guarda i log di un container
+#   docker compose stop            spegne tutto a fine sessione
+
+# Nome del progetto: i container si chiameranno angfony-php-1, angfony-nginx-1…
+name: angfony
+
+services:
+  # --- PHP-FPM: il programma che esegue il codice PHP (Symfony). ---
+  # Non parla con il browser: riceve le richieste da nginx sulla porta interna 9000.
+  php:
+    # L'immagine non è scaricata pronta: la costruiamo noi con il nostro Dockerfile,
+    # perché all'immagine ufficiale mancano le estensioni che servono a Symfony.
+    build: ./docker/php
+    # Il container gira con il TUO utente (uid 1000), non come root.
+    # Così i file creati dentro (da composer o da bin/console) sono tuoi,
+    # e li puoi modificare da VS Code senza problemi di permessi.
+    user: "1000:1000"
+    volumes:
+      # La cartella backend/ del server compare dentro il container in /var/www/backend.
+      # È la stessa cartella, non una copia: modifichi un file in VS Code e PHP lo vede subito.
+      - ./backend:/var/www/backend
+    environment:
+      # Dove composer tiene la sua cache: /tmp è scrivibile dal tuo utente.
+      COMPOSER_HOME: /tmp/composer
+    depends_on:
+      - mysql
+    # Limite di memoria: il server ha poca RAM, condivisa con le app in produzione.
+    # 384 MB bastano anche a composer quando installa i pacchetti.
+    mem_limit: 384m
+
+  # --- nginx: il server web. È la porta d'ingresso. ---
+  # I file statici (immagini, css) li serve da solo; le richieste PHP le passa a php:9000.
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      # "127.0.0.1:8080:80" = la porta 80 del container è raggiungibile sulla porta 8080
+      # del server, ma SOLO da 127.0.0.1 (il server stesso), non dalla rete di casa.
+      # Dal PC ci arrivi con l'inoltro di porta di VS Code.
+      - "127.0.0.1:8080:80"
+    volumes:
+      # Il codice serve anche a nginx, per trovare public/index.php e i file statici.
+      # ":ro" = sola lettura: nginx legge, non scrive mai.
+      - ./backend:/var/www/backend:ro
+      # La nostra configurazione prende il posto di quella predefinita di nginx.
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    mem_limit: 32m
+
+  # --- MySQL: il database. ---
+  mysql:
+    # 8.4 è la versione LTS (supporto lungo) di MySQL.
+    image: mysql:8.4
+    # Opzioni per far consumare poca memoria a MySQL:
+    # - performance_schema spento: è un sistema di statistiche che da solo occupa ~200 MB;
+    # - buffer pool piccolo: la cache dei dati, a noi bastano 64 MB.
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=64M
+    environment:
+      # I valori arrivano dal file .env nella cartella del progetto (NON va su GitHub).
+      # La sintassi ${NOME:?messaggio} blocca l'avvio con un errore chiaro se il valore manca.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?manca nel file .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?manca nel file .env}
+      MYSQL_USER: ${MYSQL_USER:?manca nel file .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?manca nel file .env}
+    volumes:
+      # I dati del database vivono in un "volume" gestito da Docker:
+      # sopravvivono quando spegni o ricrei il container.
+      - mysql_data:/var/lib/mysql
+    # Nessuna sezione "ports": MySQL non è raggiungibile da fuori.
+    # Solo il container php lo vede, all'indirizzo "mysql" (il nome del servizio).
+    mem_limit: 512m
+
+  # Nota: nessun servizio ha "restart". In sviluppo i container si accendono solo
+  # quando lo decidi tu, e non ripartono da soli se il server si riavvia.
+
+volumes:
+  mysql_data:
