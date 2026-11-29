@@ -17,7 +17,6 @@ tanti visti una volta.
 - Contesto personale dell'utente (file non versionato): @CLAUDE.local.md
 - Obiettivo, dominio, stack, metodo, piano e decisioni: @docs/progetto.md
 - Stato attuale e diario delle sessioni: @docs/diario.md
-- Glossario scritto dall'utente: [docs/glossario.md](docs/glossario.md)
 
 ## Come lavorare con l'utente (importante)
 
@@ -50,9 +49,9 @@ tanti visti una volta.
 - **Struttura di ogni sessione** (dettagli in [docs/progetto.md](docs/progetto.md#il-metodo)):
   1. 5 minuti di ripasso: 3 domande sulla sessione precedente;
   2. **un concetto solo**, con la mappa dell'ufficio e il confronto "in PHP procedurale lo facevi
-     così": l'utente viene da vent'anni di procedurale, ed è il suo punto di forza;
-  3. alla fine l'utente scrive i termini nuovi nel glossario **con parole sue**. Tu correggi se è
-     sbagliato, ma non scrivi le definizioni al posto suo.
+     così": l'utente viene da vent'anni di procedurale, ed è il suo punto di forza.
+- **Niente esercizi "scolastici"** (glossari, riassunti da scrivere, memorie): l'utente vuole
+  spingere su Symfony e Angular, e i termini se li studia quando gli servono.
 - **Il piano è a fette verticali**: un pezzo di backend, poi la parte di Angular che lo usa.
   Quando spieghi Angular, collegalo alla mappa dell'ufficio: anche lì ci sono service e
   dependency injection, con la stessa idea.

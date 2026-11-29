@@ -9,7 +9,7 @@ Arrivare al **18 gennaio 2027** sapendo **di cosa si parla** in un progetto Symf
 3. leggere il codice scritto dall'AI e accorgersi quando è sbagliato.
 
 **Non** conta finire l'app. Conta aver toccato ogni pezzo una volta, con le mani e capendolo, e
-avere le parole giuste in testa (vedi [glossario.md](glossario.md)).
+avere le parole giuste in testa.
 
 ## Stack
 
@@ -33,7 +33,7 @@ angfony/
 ├── backend/        applicazione Symfony
 ├── frontend/       applicazione Angular (dalla sessione 8)
 ├── docker/         Dockerfile e configurazioni (nginx, PHP)
-├── docs/           progetto, diario, glossario
+├── docs/           progetto, diario
 ├── compose.yaml    l'ambiente di sviluppo
 └── CLAUDE.md
 ```
@@ -75,9 +75,8 @@ Ridotto all'essenziale: ogni pezzo c'è perché fa studiare qualcosa che serve a
 - Per questo il piano conta le **sessioni**, non i giorni. Le date servono solo come controllo.
 - **Ogni sessione**:
   1. 5 minuti di ripasso: 3 domande sulla sessione precedente;
-  2. 35 minuti: **un concetto solo**, spiegato con la mappa dell'ufficio e con il confronto "in
-     PHP procedurale lo facevi così";
-  3. 5 minuti: l'utente scrive i termini nuovi nel [glossario](glossario.md), con parole sue.
+  2. il resto: **un concetto solo**, spiegato con la mappa dell'ufficio e con il confronto "in
+     PHP procedurale lo facevi così".
 - **Ogni concetto passa tre volte**: spiegato, scritto nel codice, rispiegato dall'utente qualche
   sessione dopo.
 - **Fine di ogni blocco**: 20 minuti di domande con la skill `coach-colloquio-tecnico`. Va bene
@@ -239,12 +238,15 @@ Una riga per decisione, con il motivo. Quando una decisione aperta si chiude, si
   cartelle in minuscolo: `angfony`. Motivo: è il nome scelto dall'utente; il minuscolo è la
   convenzione per repository, cartelle e progetti Docker, e su Linux evita problemi con le
   maiuscole.
+- **Niente glossario.** Motivo: l'utente preferisce mettere tutto il tempo su Symfony e Angular, e
+  studiare i termini quando gli servono.
+- **Le PR si aprono dal sito di GitHub**: `gh` sul server non c'è e per ora non serve.
 
 ## Decisioni aperte
 
 1. **Lingua degli identificatori.** Consigliato: classi, metodi e tabelle **in inglese** (come
    quasi ovunque al lavoro), commenti e documentazione **in italiano**. Se si sceglie l'inglese,
-   serve un piccolo glossario dei nomi del dominio. Attenzione a "Movimento": tradotto con
+   serve una tabellina che dica come si traduce ogni nome del dominio. Attenzione a "Movimento": tradotto con
    `Transaction` si confonde con la transazione del database (meglio `Entry` o `Movement`).
    `Importo` può diventare `Money` o `Amount`.
 2. **Segno dell'importo.** Importo sempre positivo più un enum entrata/uscita, oppure importo con
